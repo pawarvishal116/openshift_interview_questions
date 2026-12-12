@@ -10,11 +10,13 @@ Azure Red Hat OpenShift (ARO) networking consists of two layers:
 ```text
 Azure Layer
 ├── VNet
-├── Subnets
+├── Subnets -------------> Master subnet and Worker subnet
 ├── NSG
 ├── Route Tables
 ├── Firewall
-├── Load Balancers
+├── Load Balancers -------> Internal Load balancer and Public load balancer 
+|
+|                                        
 └── Private DNS
 
 OpenShift Layer
