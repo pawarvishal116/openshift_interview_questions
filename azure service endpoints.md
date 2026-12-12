@@ -60,3 +60,15 @@ Service Endpoint
 Storage Account
 
 Then lock down the Storage Account so only the ARO worker subnet can access it.
+
+# Traffic flow:
+
+Pod
+ ↓
+Worker Node
+ ↓
+Worker Subnet
+ ↓
+Storage Endpoint
+ ↓
+Storage Account
