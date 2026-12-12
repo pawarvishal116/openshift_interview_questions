@@ -14,7 +14,7 @@ Azure Layer
 ├── NSG
 ├── Route Tables
 ├── Firewall
-├── Load Balancers -------> Internal Load balancer and Public load balancer 
+├── Load Balancers -------> Internal Load balancer and Ingress load balancer 
 |
 |                                        
 └── Private DNS
