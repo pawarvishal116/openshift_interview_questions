@@ -72,3 +72,19 @@ Worker Subnet
 Storage Endpoint
  ↓
 Storage Account
+
+
+What Should Be Open for ARO?
+
+Typical examples:
+
+# Azure Service	Service Endpoint
+Storage Account	Microsoft.Storage
+Key Vault	Microsoft.KeyVault
+Azure SQL	Microsoft.Sql
+Cosmos DB	Microsoft.AzureCosmosDB
+Event Hub	Microsoft.EventHub
+Service Bus	Microsoft.ServiceBus
+ACR	Microsoft.ContainerRegistry
+
+# Configured usually on the worker subnet, because application traffic originates from worker nodes.
