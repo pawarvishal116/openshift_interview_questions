@@ -23,3 +23,37 @@ Without custom routes Azure provides:
 - System routes
 
 In our scenario all internet traffic (0.0.0.0) goes through palo firewall as mentioned in route table 
+
+# what is virtual appliances ?
+In Azure, a Virtual Appliance is simply a network device running as a VM that inspects, routes, filters, or secures traffic.
+
+Common examples:
+
+- Azure Firewall
+- Palo Alto Networks VM-Series
+- Fortinet FortiGate
+- Check Point CloudGuard
+- Cisco Secure Firewall
+- Custom Linux router/NAT VM
+- 
+# When you see a route table entry like:
+
+- Destination	  Next Hop Type
+- 0.0.0.0/0	    Virtual Appliance
+
+# it means:
+
+ARO Worker
+    ↓
+Route Table
+    ↓
+Firewall/Router VM
+    ↓
+Internet
+
+# instead of:
+
+ARO Worker
+    ↓
+Internet directly
+
