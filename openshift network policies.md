@@ -13,3 +13,18 @@ If a namespace has no NetworkPolicy selecting a pod, then the default behavior i
 In other words:
 Default = Allow All
 
+# Key Kubernetes/OpenShift Principle
+
+NetworkPolicies are evaluated per target pod, not per namespace.
+
+Think of it as:
+
+"Who is allowed to talk TO this pod?"
+
+not
+
+"What are the rules for this namespace?"
+
+A namespace can contain 100 deployments and a policy may affect only 1 deployment if only that deployment's labels match the podSelector.
+
+E.g like if we have added network policy for one of deployment in namespace then allow or deny rule apply to that deployment only as rule mentioned . if we have mentioned like deployment will get request from particular namespace and particular deployment then that request only work . 
