@@ -45,3 +45,43 @@ Azure VNet
     └── OVN-Kubernetes
 ```
 
+## Example: ARO Pod Accessing an External API
+
+```text
+Pod
+ ↓
+Worker Node
+ ↓
+Worker Subnet
+ ↓
+NSG
+ ↓
+Route Table
+ ↓
+Azure Firewall
+ ↓
+Internet
+```
+
+## Traffic to Applications
+Customer accesses:
+```text
+https://myapp.apps.company.com
+```
+
+Flow:
+```text
+Internet
+ ↓
+Azure Load Balancer
+ ↓
+Worker Node
+ ↓
+Router Pod
+ ↓
+Application Pod
+
+The worker subnet NSG must allow:
+
+TCP 443
+```
