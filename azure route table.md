@@ -16,11 +16,10 @@ Route Table = Where should traffic be sent?
 - Virtual Network Gateway
 - VNet Peering
 
-
 # Default Routes in ARO
-
 Without custom routes Azure provides:
-
 - VNet local traffic
 - Internet route
 - System routes
+
+In our scenario all internet traffic (0.0.0.0) goes through palo firewall as mentioned in route table 
