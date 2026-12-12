@@ -123,7 +123,7 @@ This is why custom NSG rules can disrupt ARO networking.
 4. What These Rules Mean for Your ARO
 
 If your worker subnet has only these six default rules:
-
+```text
 Traffic	Default NSG behavior
 Worker → Worker	Allowed
 Worker → Master	Allowed
@@ -132,34 +132,37 @@ Worker → Internet	Allowed by NSG
 Internet → Worker directly	Denied
 Azure Load Balancer health probes → Worker	Allowed
 Peered VNet → Worker	Potentially allowed through VirtualNetwork tag
-
+```
 These results assume there are no additional custom NSG rules and the traffic matches the indicated service tags.
 
 One particularly important point: Azure NSGs are stateful. If a worker initiates an allowed outbound connection, 
 its return traffic is normally allowed automatically.
 
-5. How to Check Your Actual ARO NSG Rules
 
-First, identify the NSG associated with your worker subnet:
+## What if nsg is not attached to subnet . Will communication block within azure services ?
+No. If an NSG is not attached to an Azure subnet, Azure does not automatically block communication.
 
-az network vnet subnet show \
-  --resource-group <rg> \
-  --vnet-name <vnet> \
-  --name <worker-subnet> \
-  --query "networkSecurityGroup.id" \
-  -o tsv
+### In fact, without an NSG, there are no NSG-level restrictions on that subnet.
 
-List custom rules:
+However, traffic can still be blocked by route tables, Azure Firewall, or other security controls.
 
-az network nsg rule list \
-  --resource-group <rg> \
-  --nsg-name <nsg-name> \
-  -o table
+## 1. What happens without an NSG?
+Suppose your Azure VNet contains:
 
-List default rules:
+Master subnet: 10.10.1.0/24
+Worker subnet: 10.10.2.0/24
+Database subnet: 10.10.3.0/24
+If no NSGs are attached to these subnets or their network interfaces:
+```text
+Communication	NSG behavior
+Worker → Master	Not blocked by NSG
+Worker → Worker	Not blocked by NSG
+Worker → Database	Not blocked by NSG
+Worker → Peered VNet	Not blocked by NSG
+Worker → Internet	Not blocked by NSG
+Internet → Worker	Not blocked by NSG
+```
+Important: This doesn't mean every connection will succeed. Routing, firewalls, public IP availability, and destination security controls still apply.
 
-az network nsg show \
-  --resource-group <rg> \
-  --name <nsg-name> \
-  --query "defaultSecurityRules" \
-  -o table
+
+  
